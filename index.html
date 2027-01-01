@@ -14,7 +14,7 @@ main{max-width:440px;margin:auto;padding:0 20px 56px}
 .lang button{width:auto;margin:0;padding:4px 16px;border:1px solid var(--line);background:none;color:var(--ink);font-weight:400;font-size:14px}
 .lang button[aria-pressed=true]{background:var(--sun);border-color:var(--gold);font-weight:600}
 header{text-align:center;padding:36px 0 40px}
-header::before{content:"";display:block;width:56px;height:72px;margin:0 auto 24px;border-radius:50%;background:linear-gradient(160deg,var(--sun) 50%,var(--sky) 50%);border:1px solid var(--gold)}
+.hero{display:block;height:130px;width:auto;max-width:100%;object-fit:contain;margin:0 auto 24px}
 h1{font-size:28px;margin:0 0 8px;line-height:1.4}
 h2{font-size:18px;margin:40px 0 8px;border-bottom:1px solid var(--line);padding-bottom:8px}
 p{margin:4px 0}
@@ -61,6 +61,14 @@ dt::before{content:"";flex:none;width:20px;height:20px;margin-top:3px;background
 .box>.title{text-align:center;font-size:22px;border:0;margin:16px 0 0}
 textarea{resize:vertical}
 .qr{display:block;width:200px;max-width:100%;margin:12px auto;border:1px solid var(--line);border-radius:12px}
+.lotus{position:relative;margin-top:36px;padding-bottom:64px}
+.lotus::before,.lotus::after{content:"";position:absolute;width:64px;height:64px;pointer-events:none;background:center/contain no-repeat}
+.lotus::before{top:-18px;left:-12px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%20fill%3D%27none%27%20stroke-width%3D%271.3%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20stroke%3D%27%238a9a6a%27%20fill%3D%27%23eef3e2%27%20d%3D%27M33%2030L27%208C14%209%205%2018%205%2029c0%2013%2012%2022%2027%2022s27-9%2027-22C59%2018%2048%208%2035%208z%27/%3E%3Cpath%20stroke%3D%27%238a9a6a%27%20d%3D%27M33%2030L12%2022M33%2030L14%2042M33%2030v19M33%2030l18%2012M33%2030l20-10M32%2051c0%205-2%208-5%2011%27/%3E%3C/svg%3E")}
+.lotus::after{right:6px;bottom:4px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%20fill%3D%27none%27%20stroke-width%3D%271.3%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20stroke%3D%27%23a47b26%27%20fill%3D%27%23fff4cc%27%20d%3D%27M32%2012c-8%209-8%2020%200%2029c8-9%208-20%200-29zM32%2041C20%2041%2013%2033%2012%2022c11%201%2019%209%2020%2019zM32%2041c12%200%2019-8%2020-19c-11%201-19%209-20%2019zM32%2043C22%2050%2010%2047%204%2038c11-4%2022-2%2028%205c6-7%2017-9%2028-5c-6%209-18%2012-28%205z%27/%3E%3Cpath%20stroke%3D%27%23a47b26%27%20d%3D%27M32%2045v14%27/%3E%3C/svg%3E")}
+.rsvp{position:relative;margin-top:48px;padding-bottom:72px}
+.rsvp::before,.rsvp::after{content:"";position:absolute;width:64px;height:64px;pointer-events:none;background:center/contain no-repeat}
+.rsvp::before{top:-26px;left:-12px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%20fill%3D%27none%27%20stroke%3D%27%23a47b26%27%20stroke-width%3D%271.3%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20fill%3D%27%23fff4cc%27%20d%3D%27M10%2062c0-16%209-23%2022-23s22%207%2022%2023z%27/%3E%3Cpath%20d%3D%27M20%2042l24%2020%27/%3E%3Cellipse%20fill%3D%27%23fffefb%27%20cx%3D%2732%27%20cy%3D%2721%27%20rx%3D%2714%27%20ry%3D%2717%27/%3E%3Cpath%20d%3D%27M18%2019c-5-2-5%209%201%208M46%2019c5-2%205%209-1%208%27/%3E%3Ccircle%20cx%3D%2726%27%20cy%3D%2722%27%20r%3D%275%27/%3E%3Ccircle%20cx%3D%2738%27%20cy%3D%2722%27%20r%3D%275%27/%3E%3Cpath%20d%3D%27M31%2022h2M24%2023q2-2%204%200M36%2023q2-2%204%200M28%2031q4%203%208%200%27/%3E%3C/svg%3E")}
+.rsvp::after{right:6px;bottom:4px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%20fill%3D%27none%27%20stroke%3D%27%23a47b26%27%20stroke-width%3D%271.3%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20fill%3D%27%23fff4cc%27%20d%3D%27M8%2028c0%2020%2010%2030%2024%2030s24-10%2024-30z%27/%3E%3Cpath%20fill%3D%27%23fffefb%27%20d%3D%27M11%2028c2-14%2040-14%2042%200z%27/%3E%3Cpath%20d%3D%27M32%2017.5V12M28%2012h8M8%2028h48M14%2040q18%206%2036%200%27/%3E%3C/svg%3E")}
 </style>
 </head>
 <body>
@@ -71,6 +79,7 @@ textarea{resize:vertical}
 </nav>
 
 <header>
+<img class="hero" width="298" height="420" alt="โลโก้" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iTGF5ZXJfMiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCAyOTcuNjQgNDE5LjUzIj4KICA8IS0tIEdlbmVyYXRvcjogQWRvYmUgSWxsdXN0cmF0b3IgMzAuMS4wLCBTVkcgRXhwb3J0IFBsdWctSW4gLiBTVkcgVmVyc2lvbjogMi4xLjEgQnVpbGQgMTM2KSAgLS0+CiAgPGRlZnM+CiAgICA8c3R5bGU+CiAgICAgIC5zdDAgewogICAgICAgIGZpbGw6ICNhMWQ5ZjQ7CiAgICAgIH0KCiAgICAgIC5zdDEgewogICAgICAgIGZpbGw6ICNmY2U2Nzg7CiAgICAgIH0KICAgIDwvc3R5bGU+CiAgPC9kZWZzPgogIDxwYXRoIGNsYXNzPSJzdDEiIGQ9Ik05OC43NiwxNTcuNTJzLTI5LjEzLTcuMjgtMzkuMzksMjEuNTFjLTUuNDMsMTUuMjMtNi4zNiwzMi45My0xLjUyLDQ4LjQ0LDUuMTUsMTYuNTEsMTguMjEsMjguMTMsMzQuMzMsMzMuNzksMjMuNDQsOC4yMyw1MS4wNiwyLjk2LDY5Ljg0LTEzLjMsMTUuMDctMTMuMDUsMjEuNzItMzEuMTcsMjQuMTItNTAuNTUsMi42LTIwLjk3LTQuMjEtMzguNzUtMTguODItNTMuOTItMjQuNjYtMjUuNi03NC42Mi0yMy40Mi05MS40OC0xOC40MiwwLDAsNS42Mi0zMC45MSw0My4wOC0yNC4wNCwyMC43MSwzLjgsMzkuNzQsMTcuNyw2MS41MSwxNy4wNywyMS45NS0uNjQsMzUuNS0xOC40NiwzMC41OS0zOS44NiwwLDAtNi44NywyMC42MS00Mi4xNSwxMC45M3MtNjMuMTMtMTcuMTMtOTEuNDgsMGMtMzkuMjksMjMuNzQtMjcuODEsNjIuMzctMjcuNzksNjIuNDQsMTguNDgtOS40OCwzNi4zOC05LjM4LDM4Ljc4LTkuNSwzNC44Ny0xLjY1LDc1LjczLDEzLjIsNzIuOCw2MS40LTEuMzUsMjIuMjYtMjIuNCw0NC4zMi00Ni4zMSw0My44Ny0xNy0uMzItMjguNzMtOS41NC0zMy4wNC0yNy4yOC0yLjcxLTExLjE0LTIuMDYtMjQuMTMuMTItMzUuNDUsMS4wNC01LjM5LDIuNzItMTAuNzQsNS40OS0xNS41MSwxLjMtMi4yNCw1LjY3LTguNTUsMTEuMy0xMS42MloiLz4KICA8cGF0aCBjbGFzcz0ic3QwIiBkPSJNMjQ0LjUzLDI5Mi4zNWMtNi44OC0xNC41NC0yNy4yMy0xMi4xOS0yNy4yMy0xMi4xOSwwLDAtMi4xMi03NC43NSwyLjY4LTk2LjQ0LDQuNzUtMjEuNjksMjAuNTctMjAuOTEsMjAuNTctMjAuOTEsMCwwLTEyLjQ4LTguMjEtMjcuNzMtMS44NS0yMS43Miw5LjA2LTE5LjI5LDM5LjkyLTE5LjI5LDM5Ljkydjg5LjA2Yy0xNC44OCwxMS4xLTI4LjE4LDIyLjA2LTM2LjA5LDI1LjQ2LTkuMzgsNC4wMi0yNS43NCw5LjcxLTM1LjAyLTIuOTgtOS4yMy0xMi42OS02LjMyLTM3LjgsMTMuMTktNzAuODQsMTkuNTctMzMuMDQsMTQuNjUtNTAuODgsOC43Mi02MS4wNS02LjMyLTEwLjk2LTE5LjM0LTE1LjktMzMuNi0xMi4xNS0xNC43LDMuODYtMjAuMzUsMTkuMTQtMTguNCwzMC4wNCwxLjYyLDkuMTEsMTAuNTEsMTUuNzEsMTkuMDEsMTUuNzFzMTUuNTQtOS43OCw5LjczLTE2Ljk0Yy01LjgxLTcuMTYtMTMuOTgtMS4zNC0xMy45OC0xLjM0LTEuMDYtMTIuMTMsMTAuNTctMTIuNDEsMTAuNTctMTIuNDEsMCwwLDExLjM1LTIuMzUsMTIuMTMsMTUuMzIuODQsMTcuNzItMjEuNjQsNDYuNTItMzAuOTIsNjcuNzEtOS4yMiwyMS4xMy05Ljg3LDM5LjAzLTEuODYsNTQuNDUsOS45MSwxOS4wNSwzNC42OCwyMy40OSw1NS4yNSwxOC40NiwyMC42My00Ljk4LDQxLjc2LTMyLjIsNDEuNzYtMzIuMi0xLjI5LDE2LjM4LDMuOTcsMjQuMzIsNy4xNiwyNy4yM3MxNS42LDExLjYzLDM0LjExLDIuOTFjMTguNTEtOC43MiwxNi4xLTMwLjQxLDkuMjItNDQuOTVaTTIyMi43OCwzMjMuNmMtNC44Ni4yMi01Ljc2LTYuNDktNS43Ni02LjQ5di0xOS45NnMxMS45MS0xLjI5LDEzLjc1LDExLjAxYzEuOSwxMi4zLTMuMTMsMTUuMjYtOCwxNS40M1oiLz4KPC9zdmc+">
 <h1 data-en="Ordination Ceremony">กำหนดการอุปสมบท</h1>
 <p><b data-en="Mr. Thannathon Nameephol (Jasper)">นายธรรพ์ณธร (เต้ย) นามีผล</b></p>
 <p>
@@ -81,7 +90,7 @@ textarea{resize:vertical}
 <a class="map" data-en="View map" href="https://www.google.com/maps/search/?api=1&query=วัดธัญญารามราษฎร์บำรุง+บ้านแพ้ว" target="_blank" rel="noopener">ดูแผนที่</a>
 </header>
 
-<section class="box">
+<section class="box lotus">
 <h2 class="title" data-en="Schedule">กำหนดการ</h2>
 <h2 data-en="Friday, 5 March 2027">ศุกร์ที่ 5 มีนาคม 2570</h2>
 <dl>

@@ -9,18 +9,25 @@
 :root{color-scheme:light;--ink:#5c430f;--gold:#a47b26;--line:#eadfbe;--sky:#e3f2fb;--sun:#fff4cc}
 *{box-sizing:border-box}
 body{margin:0;background:#fffefb;color:var(--ink);font:300 16px/1.7 Anuphan,sans-serif}
-main{max-width:440px;margin:auto;padding:0 24px 48px}
-header{text-align:center;padding:64px 0 40px}
+main{max-width:440px;margin:auto;padding:0 20px 56px}
+.lang{display:flex;justify-content:center;gap:8px;padding-top:20px}
+.lang button{width:auto;margin:0;padding:4px 16px;border:1px solid var(--line);background:none;color:var(--ink);font-weight:400;font-size:14px}
+.lang button[aria-pressed=true]{background:var(--sun);border-color:var(--gold);font-weight:600}
+header{text-align:center;padding:36px 0 40px}
 header::before{content:"";display:block;width:56px;height:72px;margin:0 auto 24px;border-radius:50%;background:linear-gradient(160deg,var(--sun) 50%,var(--sky) 50%);border:1px solid var(--gold)}
 h1{font-size:28px;margin:0 0 8px;line-height:1.4}
 h2{font-size:18px;margin:40px 0 8px;border-bottom:1px solid var(--line);padding-bottom:8px}
 p{margin:4px 0}
-dl{display:grid;grid-template-columns:64px 1fr;gap:6px 12px;margin:0}
+header p span{display:block}
+.map{display:inline-block;margin-top:16px;padding:10px 28px;border:1px solid var(--gold);border-radius:99px;background:var(--sun);color:var(--ink);font-weight:600;text-decoration:none}
+.map:hover{background:var(--line)}
+.map:focus-visible,.lang button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+dl{display:grid;grid-template-columns:44px 1fr;gap:6px 10px;margin:0}
 dt{font-weight:600;color:var(--gold)}dd{margin:0}
-a{color:var(--gold)}
-fieldset{border:0;padding:0;margin:20px 0 0}
+fieldset{border:0;padding:0;margin:20px 0 0;min-width:0}
 legend,.f{font-weight:600;display:block;padding:0;margin-bottom:8px}
 .f{margin-top:20px}
+.hint{font-size:14px;margin:0 0 10px;color:var(--gold);font-weight:400}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
 .opts label{cursor:pointer}
 .opts input{position:absolute;opacity:0}
@@ -28,77 +35,139 @@ legend,.f{font-weight:600;display:block;padding:0;margin-bottom:8px}
 .opts input:checked+span{background:var(--sun);border-color:var(--gold);font-weight:600}
 .opts input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
 input[type=text],input[type=tel],select,textarea{width:100%;font:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+::placeholder{color:#9a8c6a}
 button{width:100%;margin-top:28px;padding:14px;border:0;border-radius:99px;background:var(--ink);color:#fff;font:600 16px Anuphan,sans-serif;cursor:pointer}
 button:disabled{opacity:.5}
 [hidden]{display:none!important}
 #msg{text-align:center;margin-top:16px;font-weight:600}
+.end{text-align:center}
+dd{white-space:pre-line}
+dd.one{white-space:normal;font-size:min(15px,3.6vw)}
+.map{display:inline-block;margin-top:16px;padding:10px 28px;border:1px solid var(--gold);border-radius:99px;background:var(--sun);color:var(--ink);font-weight:600;text-decoration:none}
+.map:hover{background:var(--line)}
+.box{border:1px solid var(--gold);border-radius:16px;padding:8px 24px 30px;margin-top:24px}
+.box h2{margin-top:18px}
+.rsvp{background:#f3f9fd;border-color:#b9d8ea;margin-top:40px}
+.box>.title{text-align:center;font-size:22px;border:0;margin:16px 0 0}
+textarea{resize:vertical}
 </style>
 </head>
 <body>
 <main>
+<nav class="lang" aria-label="ภาษา / Language">
+<button type="button" data-lang="th" aria-pressed="true">ภาษาไทย</button>
+<button type="button" data-lang="en" aria-pressed="false">English</button>
+</nav>
+
 <header>
-<h1>กำหนดการอุปสมบท</h1>
-<p><b>นายธรรพ์ณธร (เต้ย) นามีผล</b></p>
-<p>วัดธัญญารามราษฎร์บำรุง ต.อำแพง<br>อ.บ้านแพ้ว จ.สมุทรสาคร (จัดงานที่วัด)</p>
-<p><a href="https://www.google.com/maps/search/?api=1&query=วัดธัญญารามราษฎร์บำรุง+บ้านแพ้ว" target="_blank" rel="noopener">ดูแผนที่</a></p>
+<h1 data-en="Ordination Ceremony">กำหนดการอุปสมบท</h1>
+<p><b data-en="Mr. Thannathon Nameephol (Jasper)">นายธรรพ์ณธร (เต้ย) นามีผล</b></p>
+<p>
+<span data-en="Wat Thanyaram Ratsabamrung">วัดธัญญารามราษฎร์บำรุง</span>
+<span data-en="Amphaeng, Ban Phaeo, Samut Sakhon">ต.อำแพง อ.บ้านแพ้ว จ.สมุทรสาคร</span>
+<span data-en="(Celebration held at the temple)">(จัดงานที่วัด)</span>
+</p>
+<a class="map" data-en="View map" href="https://www.google.com/maps/search/?api=1&query=วัดธัญญารามราษฎร์บำรุง+บ้านแพ้ว" target="_blank" rel="noopener">ดูแผนที่</a>
 </header>
 
-<h2>ศุกร์ที่ 5 มีนาคม 2570</h2>
+<section class="box">
+<h2 class="title" data-en="Schedule">กำหนดการ</h2>
+<h2 data-en="Friday, 5 March 2027">ศุกร์ที่ 5 มีนาคม 2570</h2>
 <dl>
-<dt>12.00</dt><dd>ร่วมรับประทานอาหาร (บุฟเฟต์) เป็นต้นไป</dd>
-<dt>14.00</dt><dd>พิธีปลงผมนาค</dd>
-<dt>16.00</dt><dd>พระสงฆ์เจริญพระพุทธมนต์เย็น และเทศน์สอนนาค</dd>
+<dt>12.00</dt><dd class="one" data-en="Lunch (buffet), onwards">ร่วมรับประทานอาหาร (บุฟเฟต์) เป็นต้นไป</dd>
+<dt>14.00</dt><dd data-en="Hair-shaving ceremony (pre-ordination)">พิธีปลงผมนาค</dd>
+<dt>16.00</dt><dd data-en="Evening chanting&#10;and pre-ordination sermon">พระสงฆ์เจริญพระพุทธมนต์เย็น
+และเทศน์สอนนาค</dd>
 </dl>
-<h2>เสาร์ที่ 6 มีนาคม 2570</h2>
+<h2 data-en="Saturday, 6 March 2027">เสาร์ที่ 6 มีนาคม 2570</h2>
 <dl>
-<dt>8.00</dt><dd>นำนาคเข้าพิธีอุปสมบท ณ พัทธสีมาของวัด (ทุ่งกะโหลก)</dd>
-<dt>11.00</dt><dd>ถวายภัตตาหารเพลแด่พระสงฆ์ ฉลองพระใหม่</dd>
+<dt>8.00</dt><dd data-en="Ordination ceremony at the main ordination hall (Ubosot), Wat Thanyaram Ratsabamrung">นำนาคเข้าพิธีอุปสมบท</dd>
+<dt>11.00</dt><dd class="one" data-en="Midday meal offering to monks and celebration for the newly ordained monk">ถวายภัตตาหารเพลแด่พระสงฆ์ ฉลองพระใหม่</dd>
 </dl>
 
-<h2>ตอบรับคำเชิญ</h2>
+</section>
+
+<section class="box rsvp">
+<h2 class="title" data-en="RSVP">ตอบรับคำเชิญ</h2>
 <form id="form">
-<label class="f" for="name">ชื่อ–นามสกุล หรือชื่อเล่น</label>
+<label class="f" for="name" data-en="Full name or nickname">ชื่อ–นามสกุล หรือชื่อเล่น</label>
 <input type="text" id="name" name="name" required maxlength="80">
 
-<fieldset><legend>มาร่วมงานไหม</legend><div class="opts">
-<label><input type="radio" name="attend" value="มา" required><span>ไปแน่นอน</span></label>
-<label><input type="radio" name="attend" value="ไม่มา"><span>ไม่สะดวก</span></label>
+<label class="f" for="from" data-en="How do you know Jasper?">รู้จักเต้ยจากไหน</label>
+<textarea id="from" name="from" rows="2" required maxlength="100" placeholder="เช่น ลูกเสือ สวนกุหลาบ มข. ค่าย... ทุน... บริษัท..." data-en-ph="e.g. Scouts, Suankularb, KKU, ... camp, ... scholarship, ... company"></textarea>
+
+<fieldset aria-describedby="days"><legend data-en="Will you join us?">มาร่วมงานไหม</legend>
+<p class="hint" id="days" data-en="5 March: Hair-shaving day | 6 March: Ordination day">5 มี.ค. วันโกนผม | 6 มี.ค. วันบวช</p>
+<div class="opts">
+<label><input type="radio" name="attend" value="มา" required><span data-en="Yes, I'll be there">ไปแน่นอน</span></label>
+<label><input type="radio" name="attend" value="ไม่มา"><span data-en="Sorry, I can't">ไม่สะดวก</span></label>
 </div></fieldset>
 
 <fieldset id="more" hidden disabled>
-<fieldset><legend>มาวันไหน (เลือกได้ทั้งสองวัน)</legend><div class="opts">
-<label><input type="checkbox" name="day" value="ศุกร์ 5"><span>ศุกร์ 5 มี.ค.</span></label>
-<label><input type="checkbox" name="day" value="เสาร์ 6"><span>เสาร์ 6 มี.ค.</span></label>
+<fieldset><legend data-en="Which day? (you can pick both)">มาวันไหน (เลือกได้ทั้งสองวัน)</legend><div class="opts">
+<label><input type="checkbox" name="day" value="ศุกร์ 5"><span data-en="Fri 5 Mar">ศุกร์ 5 มี.ค.</span></label>
+<label><input type="checkbox" name="day" value="เสาร์ 6"><span data-en="Sat 6 Mar">เสาร์ 6 มี.ค.</span></label>
 </div></fieldset>
-<fieldset><legend>เดินทางมาอย่างไร</legend><div class="opts">
-<label><input type="radio" name="travel" value="รถยนต์ส่วนตัว" required><span>รถยนต์ส่วนตัว</span></label>
-<label><input type="radio" name="travel" value="มอเตอร์ไซค์"><span>มอเตอร์ไซค์</span></label>
-<label><input type="radio" name="travel" value="ติดรถคนอื่น"><span>ติดรถคนอื่น</span></label>
-<label><input type="radio" name="travel" value="รถสาธารณะ/แท็กซี่"><span>รถสาธารณะ/แท็กซี่</span></label>
+<fieldset><legend data-en="How will you get there?">เดินทางมาอย่างไร</legend><div class="opts">
+<label><input type="radio" name="travel" value="รถยนต์ส่วนตัว" required><span data-en="Own car">รถยนต์ส่วนตัว</span></label>
+<label><input type="radio" name="travel" value="มอเตอร์ไซค์"><span data-en="Motorcycle">มอเตอร์ไซค์</span></label>
+<label><input type="radio" name="travel" value="ติดรถคนอื่น"><span data-en="Getting a ride">ติดรถคนอื่น</span></label>
+<label><input type="radio" name="travel" value="รถสาธารณะ/แท็กซี่"><span data-en="Public transport / taxi">รถสาธารณะ/แท็กซี่</span></label>
 </div></fieldset>
-<label class="f" for="plus">มีผู้ติดตามไหม</label>
+<label class="f" for="plus" data-en="Bringing anyone?">มีผู้ติดตามไหม</label>
 <select id="plus" name="plus"></select>
 </fieldset>
 
-<label class="f" for="phone">เบอร์โทร (ไม่บังคับ)</label>
+<label class="f" for="phone" data-en="Phone number (optional)">เบอร์โทร (ไม่บังคับ)</label>
 <input type="tel" id="phone" name="phone" maxlength="20">
-<label class="f" for="note">ฝากข้อความ (ไม่บังคับ)</label>
+<label class="f" for="note" data-en="Leave a message (optional)">ฝากข้อความ (ไม่บังคับ)</label>
 <textarea id="note" name="note" rows="3" maxlength="500"></textarea>
-<button>ส่งคำตอบรับ</button>
+<button id="send" data-en="Send RSVP">ส่งคำตอบรับ</button>
 <p id="msg" role="status"></p>
 </form>
+</section>
 
-<h2></h2>
-<p style="text-align:center">กรรมใดที่เคยล่วงเกินท่าน ด้วยกายกรรม วจีกรรม มโนกรรม ขอโปรดอโหสิกรรมแด่ผู้อุปสมบทด้วยเถิด</p>
-<p style="text-align:center"><small>ขออภัยหากมิได้มาเรียนเชิญด้วยตนเอง</small></p>
+<p class="end" style="margin-top:40px" data-en="If I have ever wronged you in thought, word, or deed, please forgive me as I enter monkhood.">กรรมใดที่เคยล่วงเกินท่าน ด้วยกายกรรม วจีกรรม มโนกรรม ขอโปรดอโหสิกรรมแด่ผู้อุปสมบทด้วยเถิด</p>
+<p class="end"><small data-en="(Apologies if I was unable to invite you personally.)">ขออภัยหากมิได้มาเรียนเชิญด้วยตนเอง</small></p>
+<p class="end" style="margin-top:16px"><b data-en="You are welcome to make merit at the event.">สามารถร่วมทำบุญได้ภายในงาน</b></p>
 </main>
 <script>
 // วาง URL ของ Google Apps Script (ลงท้าย /exec) ตรงนี้
 const ENDPOINT = "";
 
 const $ = id => document.getElementById(id);
-const form = $("form"), more = $("more"), msg = $("msg"), button = form.querySelector("button");
-for (let i = 0; i <= 10; i++) $("plus").add(new Option(i ? `+${i} (รวม ${i + 1} คน)` : "มาคนเดียว", i));
+const form = $("form"), more = $("more"), msg = $("msg"), button = $("send"), plus = $("plus");
+
+const TEXT = {
+  th: { day: "กรุณาเลือกวันที่จะมา", demo: "โหมดทดลอง: ยังไม่ได้บันทึกคำตอบ", sending: "กำลังส่ง…", ok: "ได้รับคำตอบแล้ว ขอบคุณครับ", sent: "ส่งแล้ว", fail: "ส่งไม่สำเร็จ กรุณาลองอีกครั้ง", title: document.title },
+  en: { day: "Please choose the day you will come", demo: "Demo mode: your answer has not been saved", sending: "Sending…", ok: "We got your RSVP. Thank you!", sent: "Sent", fail: "Could not send. Please try again.", title: "Ordination Ceremony of Jasper" }
+};
+let lang = "th", status = "", sent = false;
+
+const say = key => { status = key; msg.textContent = key ? TEXT[lang][key] : ""; };
+
+for (let i = 0; i <= 10; i++) plus.add(new Option("", i));
+
+document.querySelectorAll("[data-en]").forEach(el => el.dataset.th = el.textContent);
+document.querySelectorAll("[data-en-ph]").forEach(el => el.dataset.thPh = el.placeholder);
+
+function setLang(next) {
+  lang = next;
+  document.documentElement.lang = lang;
+  document.title = TEXT[lang].title;
+  document.querySelectorAll("[data-en]").forEach(el => el.textContent = el.dataset[lang]);
+  document.querySelectorAll("[data-en-ph]").forEach(el => el.placeholder = el.dataset[lang + "Ph"]);
+  [...plus.options].forEach((o, i) => {
+    o.text = lang === "th"
+      ? (i ? `+${i} (รวม ${i + 1} คน)` : "มาคนเดียว")
+      : (i ? `+${i} (${i + 1} people in total)` : "Just me");
+  });
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  if (sent) button.textContent = TEXT[lang].sent;
+  say(status);
+}
+document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+setLang("th");
 
 form.addEventListener("change", () => {
   const going = form.elements.attend.value === "มา";
@@ -109,18 +178,19 @@ form.addEventListener("submit", async e => {
   e.preventDefault();
   const data = new FormData(form);
   const days = data.getAll("day");
-  if (data.get("attend") === "มา" && !days.length) { msg.textContent = "กรุณาเลือกวันที่จะมา"; return; }
+  if (data.get("attend") === "มา" && !days.length) { say("day"); return; }
   data.set("day", days.join(", "));
-  if (!ENDPOINT) { msg.textContent = "โหมดทดลอง: ยังไม่ได้บันทึกคำตอบ"; return; }
+  if (!ENDPOINT) { say("demo"); return; }
   button.disabled = true;
-  msg.textContent = "กำลังส่ง…";
+  say("sending");
   try {
     const res = await fetch(ENDPOINT, { method: "POST", body: new URLSearchParams(data) });
     if (!(await res.json()).ok) throw 0;
-    msg.textContent = "ได้รับคำตอบแล้ว ขอบคุณครับ";
-    button.textContent = "ส่งแล้ว";
+    sent = true;
+    say("ok");
+    button.textContent = TEXT[lang].sent;
   } catch {
-    msg.textContent = "ส่งไม่สำเร็จ กรุณาลองอีกครั้ง";
+    say("fail");
     button.disabled = false;
   }
 });

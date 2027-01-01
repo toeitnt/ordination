@@ -41,8 +41,9 @@ button:disabled{opacity:.5}
 [hidden]{display:none!important}
 #msg{text-align:center;margin-top:16px;font-weight:600}
 .end{text-align:center}
-dd{white-space:pre-line}
-dd.one{white-space:normal;font-size:min(15px,3.6vw)}
+dd{white-space:pre-line;font-size:min(15px,3.6vw)}
+.end{white-space:pre-line}
+.merit{display:inline-block;padding:6px 16px;border:1px solid var(--line);border-radius:8px;font-size:14px}
 .map{display:inline-block;margin-top:16px;padding:10px 28px;border:1px solid var(--gold);border-radius:99px;background:var(--sun);color:var(--ink);font-weight:600;text-decoration:none}
 .map:hover{background:var(--line)}
 .box{border:1px solid var(--gold);border-radius:16px;padding:8px 24px 30px;margin-top:24px}
@@ -74,7 +75,7 @@ textarea{resize:vertical}
 <h2 class="title" data-en="Schedule">กำหนดการ</h2>
 <h2 data-en="Friday, 5 March 2027">ศุกร์ที่ 5 มีนาคม 2570</h2>
 <dl>
-<dt>12.00</dt><dd class="one" data-en="Lunch (buffet), onwards">ร่วมรับประทานอาหาร (บุฟเฟต์) เป็นต้นไป</dd>
+<dt>12.00</dt><dd data-en="Lunch (buffet), onwards">ร่วมรับประทานอาหาร (บุฟเฟต์) เป็นต้นไป</dd>
 <dt>14.00</dt><dd data-en="Hair-shaving ceremony (pre-ordination)">พิธีปลงผมนาค</dd>
 <dt>16.00</dt><dd data-en="Evening chanting&#10;and pre-ordination sermon">พระสงฆ์เจริญพระพุทธมนต์เย็น
 และเทศน์สอนนาค</dd>
@@ -82,7 +83,7 @@ textarea{resize:vertical}
 <h2 data-en="Saturday, 6 March 2027">เสาร์ที่ 6 มีนาคม 2570</h2>
 <dl>
 <dt>8.00</dt><dd data-en="Ordination ceremony at the main ordination hall (Ubosot), Wat Thanyaram Ratsabamrung">นำนาคเข้าพิธีอุปสมบท</dd>
-<dt>11.00</dt><dd class="one" data-en="Midday meal offering to monks and celebration for the newly ordained monk">ถวายภัตตาหารเพลแด่พระสงฆ์ ฉลองพระใหม่</dd>
+<dt>11.00</dt><dd data-en="Midday meal offering to monks and celebration for the newly ordained monk">ถวายภัตตาหารเพลแด่พระสงฆ์ ฉลองพระใหม่</dd>
 </dl>
 
 </section>
@@ -127,9 +128,10 @@ textarea{resize:vertical}
 </form>
 </section>
 
-<p class="end" style="margin-top:40px" data-en="If I have ever wronged you in thought, word, or deed, please forgive me as I enter monkhood.">กรรมใดที่เคยล่วงเกินท่าน ด้วยกายกรรม วจีกรรม มโนกรรม ขอโปรดอโหสิกรรมแด่ผู้อุปสมบทด้วยเถิด</p>
+<p class="end" style="margin-top:40px" data-en="If I have ever wronged you in thought, word, or deed,&#10;please forgive me as I enter monkhood.">กรรมใดที่เคยล่วงเกินท่าน ด้วยกายกรรม วจีกรรม มโนกรรม
+ขอโปรดอโหสิกรรมแด่ผู้อุปสมบทด้วยเถิด</p>
 <p class="end"><small data-en="(Apologies if I was unable to invite you personally.)">ขออภัยหากมิได้มาเรียนเชิญด้วยตนเอง</small></p>
-<p class="end" style="margin-top:16px"><b data-en="You are welcome to make merit at the event.">สามารถร่วมทำบุญได้ภายในงาน</b></p>
+<p class="end" style="margin-top:16px"><span class="merit" data-en="You are welcome to make merit at the event.">สามารถร่วมทำบุญได้ภายในงาน</span></p>
 </main>
 <script>
 // วาง URL ของ Google Apps Script (ลงท้าย /exec) ตรงนี้

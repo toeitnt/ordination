@@ -65,7 +65,7 @@ textarea{resize:vertical}
 .lotus::before,.lotus::after{content:"";position:absolute;width:64px;height:64px;pointer-events:none;background:center/contain no-repeat}
 .lotus::before{top:-18px;left:-12px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%20fill%3D%27none%27%20stroke-width%3D%271.3%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20stroke%3D%27%238a9a6a%27%20fill%3D%27%23eef3e2%27%20d%3D%27M33%2030L27%208C14%209%205%2018%205%2029c0%2013%2012%2022%2027%2022s27-9%2027-22C59%2018%2048%208%2035%208z%27/%3E%3Cpath%20stroke%3D%27%238a9a6a%27%20d%3D%27M33%2030L12%2022M33%2030L14%2042M33%2030v19M33%2030l18%2012M33%2030l20-10M32%2051c0%205-2%208-5%2011%27/%3E%3C/svg%3E")}
 .lotus::after{right:6px;bottom:4px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%20fill%3D%27none%27%20stroke-width%3D%271.3%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20stroke%3D%27%23a47b26%27%20fill%3D%27%23fff4cc%27%20d%3D%27M32%2012c-8%209-8%2020%200%2029c8-9%208-20%200-29zM32%2041C20%2041%2013%2033%2012%2022c11%201%2019%209%2020%2019zM32%2041c12%200%2019-8%2020-19c-11%201-19%209-20%2019zM32%2043C22%2050%2010%2047%204%2038c11-4%2022-2%2028%205c6-7%2017-9%2028-5c-6%209-18%2012-28%205z%27/%3E%3Cpath%20stroke%3D%27%23a47b26%27%20d%3D%27M32%2045v14%27/%3E%3C/svg%3E")}
-.rsvp{position:relative;margin-top:48px;padding-bottom:72px}
+.rsvp{position:relative;margin-top:48px;padding-bottom:30px}
 .rsvp::before,.rsvp::after{content:"";position:absolute;width:64px;height:64px;pointer-events:none;background:center/contain no-repeat}
 .rsvp::before{top:-26px;left:-12px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%20fill%3D%27none%27%20stroke%3D%27%23a47b26%27%20stroke-width%3D%271.3%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20fill%3D%27%23fff4cc%27%20d%3D%27M10%2062c0-16%209-23%2022-23s22%207%2022%2023z%27/%3E%3Cpath%20d%3D%27M20%2042l24%2020%27/%3E%3Cellipse%20fill%3D%27%23fffefb%27%20cx%3D%2732%27%20cy%3D%2721%27%20rx%3D%2714%27%20ry%3D%2717%27/%3E%3Cpath%20d%3D%27M18%2019c-5-2-5%209%201%208M46%2019c5-2%205%209-1%208%27/%3E%3Ccircle%20cx%3D%2726%27%20cy%3D%2722%27%20r%3D%275%27/%3E%3Ccircle%20cx%3D%2738%27%20cy%3D%2722%27%20r%3D%275%27/%3E%3Cpath%20d%3D%27M31%2022h2M24%2023q2-2%204%200M36%2023q2-2%204%200M28%2031q4%203%208%200%27/%3E%3C/svg%3E")}
 </style>
@@ -113,10 +113,10 @@ textarea{resize:vertical}
 <input type="text" id="name" name="name" required maxlength="80">
 
 <label class="f" for="from" data-en="How do you know Jasper?">รู้จักเต้ยจากไหน</label>
-<textarea id="from" name="from" rows="2" required maxlength="100" placeholder="เช่น ลูกเสือ สวนกุหลาบ มข. ค่าย... ทุน... บริษัท..." data-en-ph="e.g. Scouts, Suankularb, KKU, ... camp, ... scholarship, ... company"></textarea>
+<textarea id="from" name="from" rows="2" required maxlength="100" placeholder="เช่น ลูกเสือ, สวนกุหลาบ, มข., ค่าย..., ทุน..., บริษัท..." data-en-ph="e.g. ... scholarship, ... company"></textarea>
 
-<fieldset aria-describedby="days"><legend data-en="Will you join us?">มาร่วมงานไหม</legend>
-<p class="hint" id="days" data-en="5 March: Hair-shaving day | 6 March: Ordination day">5 มี.ค. วันโกนผม | 6 มี.ค. วันบวช</p>
+<fieldset aria-describedby="days"><legend data-en="Will you join us?">สะดวกมาร่วมงานไหม</legend>
+<p class="hint" id="days" data-en="5 March: Hair-shaving day | 6 March: Ordination day">5 มี.ค. วันปลงผม | 6 มี.ค. วันบวช</p>
 <div class="opts">
 <label><input type="radio" name="attend" value="มา" required><span data-en="Yes, I'll be there">ไปแน่นอน</span></label>
 <label><input type="radio" name="attend" value="ไม่มา"><span data-en="Sorry, I can't">ไม่สะดวก</span></label>
@@ -153,7 +153,8 @@ textarea{resize:vertical}
 <p class="end" style="margin-top:20px" data-en="or">หรือ</p>
 <p class="end"><img class="qr" alt="PromptPay QR 092-539-6651" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUgAAAFIAQAAAAAab1qeAAACHElEQVR4nO1a0Y7CMAyzT/z/L/seHJch3QMgwZpdhhBMs9TGShMnGYUnr59ngYMc5CAH+S+QNwCg/wsUHU+Z2zw5e59dkDcA5gsEBFCgABW1eXL2PrsgzWe4hADTCUGHJ6fvsymSEESA9f3u6hdA3h7uBIAAJRDCA6FdLNqCz1L1RM45RdO59H4Xi85FQlIo0x+fO6iLRecieaw3CdE6Cfn97OrXQ1p/WmdKTvBmlSCOR76LRRsgRQBy/iHLN8OvRn++jpRA0nqpdLzo85+aaYt99kAmXgKOoUQ5pg++xj+fRq6UQxFi1exaNX2VoB9a/XpIltoEtWpLitUMUTVGzt9nF2TqI7PnzOS8FEQcuItFmyCrFwIJ/ppJrapzk31ujox/1mmv3MO06Q6KvotFOyAFgpLKK1dQLZonv7+GJGi9SaTipLUnyImfb9RHKuJcX6bsXP8+uvo1kRJXy1Og1pEf/fl6PwQwa05Hqd+Tn0Z/vpOPwAw7VGM5R9O0R3fY5/7I+7yj5nGOolwT41XZd7FoEz4px0ymAxqpFEHfxaId6vfcrNmRe3TUAdDFog38M2+BOBuVVsL95mOrXw/58H4IwUVqZsbLa7tYtAOfK+nofsbTZKpeXhuLtuCzrgw7SiWZ19L2XSzaiU/EJZlTPvnoLaRfahApRdQDbpRw9NLL/lkJ3iGTmX24UaKpN9/Vn19ffZCDHOQg+yJ/AX5U7o8Pt+fiAAAAAElFTkSuQmCC"></p>
 <p class="end" data-en="Account name: Mr. Thannathon Nameephol">ชื่อบัญชี นายธรรพ์ณธร นามีผล</p>
-<p class="end"><span data-en="PromptPay">พร้อมเพย์</span> 092-539-6651</p>
+<p class="end" data-en="Siam Commercial Bank (SCB)">ธนาคารไทยพาณิชย์ (SCB)</p>
+<p class="end" data-en="Account number: [Account Number]">เลขที่บัญชี 038-4-68919-4</p>
 </main>
 <script>
 // วาง URL ของ Google Apps Script (ลงท้าย /exec) ตรงนี้

@@ -74,6 +74,9 @@ dialog::backdrop{background:rgba(40,30,5,.5)}
 dialog svg{width:64px;height:64px;padding:14px;border-radius:50%;background:#c6ebd1;color:#2f5d43}
 dialog h2{border:0;margin:8px 0;padding:0}
 dialog button{margin-top:20px;background:#b5e3c2;color:#1f4a32}
+.slip{margin-top:32px;font-size:14px}
+.slip summary{text-align:center;cursor:pointer;text-decoration:underline;text-underline-offset:3px;color:var(--gold)}
+.slip button{margin-top:16px;padding:8px;background:none;border:1px solid var(--line);color:var(--ink);font-weight:400;font-size:14px}
 </style>
 </head>
 <body>
@@ -164,6 +167,17 @@ dialog button{margin-top:20px;background:#b5e3c2;color:#1f4a32}
 <p class="end"><img class="qr" alt="PromptPay QR 092-539-6651" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUgAAAFIAQAAAAAab1qeAAACHElEQVR4nO1a0Y7CMAyzT/z/L/seHJch3QMgwZpdhhBMs9TGShMnGYUnr59ngYMc5CAH+S+QNwCg/wsUHU+Z2zw5e59dkDcA5gsEBFCgABW1eXL2PrsgzWe4hADTCUGHJ6fvsymSEESA9f3u6hdA3h7uBIAAJRDCA6FdLNqCz1L1RM45RdO59H4Xi85FQlIo0x+fO6iLRecieaw3CdE6Cfn97OrXQ1p/WmdKTvBmlSCOR76LRRsgRQBy/iHLN8OvRn++jpRA0nqpdLzo85+aaYt99kAmXgKOoUQ5pg++xj+fRq6UQxFi1exaNX2VoB9a/XpIltoEtWpLitUMUTVGzt9nF2TqI7PnzOS8FEQcuItFmyCrFwIJ/ppJrapzk31ujox/1mmv3MO06Q6KvotFOyAFgpLKK1dQLZonv7+GJGi9SaTipLUnyImfb9RHKuJcX6bsXP8+uvo1kRJXy1Og1pEf/fl6PwQwa05Hqd+Tn0Z/vpOPwAw7VGM5R9O0R3fY5/7I+7yj5nGOolwT41XZd7FoEz4px0ymAxqpFEHfxaId6vfcrNmRe3TUAdDFog38M2+BOBuVVsL95mOrXw/58H4IwUVqZsbLa7tYtAOfK+nofsbTZKpeXhuLtuCzrgw7SiWZ19L2XSzaiU/EJZlTPvnoLaRfahApRdQDbpRw9NLL/lkJ3iGTmX24UaKpN9/Vn19ffZCDHOQg+yJ/AX5U7o8Pt+fiAAAAAElFTkSuQmCC"></p>
 <p class="end" data-en="Account name: Mr. Thannathon Nameephol">ชื่อบัญชี นายธรรพ์ณธร นามีผล</p>
 <p class="end"><span data-en="PromptPay">พร้อมเพย์</span> 092-539-6651</p>
+<details class="slip">
+<summary data-en="Attach a merit-making transfer slip">แนบสลิปโอนเงินทำบุญ</summary>
+<form id="slip-form">
+<label class="f" for="slip-name" data-en="Full name or nickname">ชื่อ–นามสกุล หรือชื่อเล่น</label>
+<input type="text" id="slip-name" required maxlength="80">
+<label class="f" for="slip" data-en="Slip (image or PDF, up to 5 MB)">ไฟล์สลิป (รูปภาพหรือ PDF ไม่เกิน 5 MB)</label>
+<input type="file" id="slip" accept="image/*,application/pdf" required style="width:100%">
+<button id="slip-send" data-en="Send slip">ส่งสลิป</button>
+<p id="slip-msg" role="status" data-en="" style="text-align:center;font-weight:600"></p>
+</form>
+</details>
 </main>
 <dialog id="done" aria-labelledby="done-title">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>
@@ -239,6 +253,41 @@ form.addEventListener("submit", async e => {
     say("fail");
     button.disabled = false;
   }
+});
+
+const SLIP = {
+  big: ["ไฟล์ใหญ่เกิน 5 MB", "The file is over 5 MB."],
+  sending: ["กำลังส่ง…", "Sending…"],
+  ok: ["ได้รับสลิปแล้ว ขอบคุณครับ", "We got your slip. Thank you!"],
+  fail: ["ส่งไม่สำเร็จ กรุณาลองอีกครั้ง", "Could not send. Please try again."]
+};
+const slipSay = key => {
+  const el = $("slip-msg");
+  [el.dataset.th, el.dataset.en] = SLIP[key];
+  el.textContent = el.dataset[lang];
+};
+$("slip-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const file = $("slip").files[0];
+  if (file.size > 5 * 1024 * 1024) { slipSay("big"); return; }
+  $("slip-send").disabled = true;
+  slipSay("sending");
+  try {
+    const url = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+    const body = new URLSearchParams({ name: $("slip-name").value, filename: file.name, mime: file.type, slip: url.split(",")[1] });
+    const res = await fetch(ENDPOINT, { method: "POST", body });
+    if (!(await res.json()).slip) throw 0;
+    slipSay("ok");
+    $("slip").value = "";
+  } catch {
+    slipSay("fail");
+  }
+  $("slip-send").disabled = false;
 });
 </script>
 </body>

@@ -68,11 +68,12 @@ textarea{resize:vertical}
 .rsvp{position:relative;margin-top:48px}
 .rsvp::before{content:"";position:absolute;width:64px;height:64px;pointer-events:none;background:center/contain no-repeat}
 .rsvp::before{top:-26px;left:-12px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%20fill%3D%27none%27%20stroke%3D%27%23a47b26%27%20stroke-width%3D%271.3%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20fill%3D%27%23fff4cc%27%20d%3D%27M10%2062c0-16%209-23%2022-23s22%207%2022%2023z%27/%3E%3Cpath%20d%3D%27M20%2042l24%2020%27/%3E%3Cellipse%20fill%3D%27%23fffefb%27%20cx%3D%2732%27%20cy%3D%2721%27%20rx%3D%2714%27%20ry%3D%2717%27/%3E%3Cpath%20d%3D%27M18%2019c-5-2-5%209%201%208M46%2019c5-2%205%209-1%208%27/%3E%3Ccircle%20cx%3D%2726%27%20cy%3D%2722%27%20r%3D%275%27/%3E%3Ccircle%20cx%3D%2738%27%20cy%3D%2722%27%20r%3D%275%27/%3E%3Cpath%20d%3D%27M31%2022h2M24%2023q2-2%204%200M36%2023q2-2%204%200M28%2031q4%203%208%200%27/%3E%3C/svg%3E")}
-dialog{width:min(340px,calc(100% - 40px));padding:28px 24px;border:1px solid var(--gold);border-radius:16px;background:#fffefb;color:var(--ink);text-align:center}
+dialog{width:min(340px,calc(100% - 40px));padding:28px 24px;border:1px solid #a8d5b5;border-radius:16px;background:#e8f7ec;color:#2f5d43;text-align:center}
+dialog p{white-space:pre-line}
 dialog::backdrop{background:rgba(40,30,5,.5)}
-dialog svg{width:64px;height:64px;color:var(--gold)}
+dialog svg{width:64px;height:64px;padding:14px;border-radius:50%;background:#c6ebd1;color:#2f5d43}
 dialog h2{border:0;margin:8px 0;padding:0}
-dialog button{margin-top:20px}
+dialog button{margin-top:20px;background:#b5e3c2;color:#1f4a32}
 </style>
 </head>
 <body>
@@ -167,7 +168,8 @@ dialog button{margin-top:20px}
 <dialog id="done" aria-labelledby="done-title">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>
 <h2 id="done-title" data-en="RSVP received">รับคำตอบแล้ว</h2>
-<p data-en="If your plans change or you can't make it, just message me.">หากมีการเปลี่ยนแปลง หรือไม่สะดวกมา ทักหาเต้ยได้เลย</p>
+<p data-en="If your plans change or you can't make it,&#10;just message me.">หากมีการเปลี่ยนแปลง หรือไม่สะดวกมา
+ทักหาเต้ยได้เลย</p>
 <button type="button" id="close" data-en="Close">ปิด</button>
 </dialog>
 
